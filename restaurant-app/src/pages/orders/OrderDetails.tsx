@@ -34,6 +34,7 @@ export function OrderDetails() {
     const [openAddItem, setOpenAddItem] = useState(false);
     const [openUpdateItem, setOpenUpdateItem] = useState(false);
     const [selectedItem, setSelectedItem] = useState<ReturnOrderItemDto | null>(null);
+    const [closingOrder, setClosingOrder] = useState(false);
 
     const loadOrder = async() => {
         if(!id) return;
@@ -113,6 +114,35 @@ export function OrderDetails() {
         }
     };
 
+    const handleCloseOrder = async () => {
+        if (!id || !order) return;
+
+        const confirmed = window.confirm(
+            "Tem certeza que deseja fechar esta conta?"
+        );
+
+        if (!confirmed) return;
+
+        try {
+            setClosingOrder(true);
+
+            const dto: UpdateOrderStatusChangeDto = {
+                orderStatus: OrderStatus.Finished
+            };
+
+            const updatedOrder = await updateOrderStatus(id, dto);
+
+            setOrder(updatedOrder);
+
+            showSnackbar("Conta fechada com sucesso!", "success");
+
+        } catch (error) {
+            showSnackbar("Erro ao fechar conta: " + error, "error");
+        } finally {
+            setClosingOrder(false);
+        }
+    };
+
     const handleDeleteItem = async (item: ReturnOrderItemDto) => {
         try {
             const updatedOrder = await deleteOrderItem(id!, item.id);
@@ -188,6 +218,17 @@ export function OrderDetails() {
                             >
                                 Adicionar produto
                             </Button>
+
+                            {order.orderStatus === OrderStatus.Open && (
+                                <Button
+                                    variant="contained"
+                                    color="success"
+                                    onClick={handleCloseOrder}
+                                    disabled={closingOrder}
+                                >
+                                    {closingOrder ? "Fechando..." : "Fechar conta"}
+                                </Button>
+                            )}
 
                             <AddOrderItemDialog
                                 open={openAddItem}

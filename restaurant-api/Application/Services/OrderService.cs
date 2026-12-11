@@ -73,7 +73,7 @@ namespace Template_restaurant_app.Application.Services
                 return Result<ReturnOrderDto>.Fail("Order not found");
             }
 
-            order.Status = update.Status ?? order.Status;
+            order.Status = update.orderStatus ?? order.Status;
             await _context.SaveChangesAsync();
             return Result<ReturnOrderDto>.Ok(OrderMapping.ToReturnOrder(order));
         }

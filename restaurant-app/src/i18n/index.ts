@@ -16,7 +16,8 @@ import categoryPt from "./locales/pt/pages/category.json";
 import categoryEn from "./locales/en/pages/category.json";
 import orderPt from "./locales/pt/pages/order.json";
 import orderEn from "./locales/en/pages/order.json";
-
+import paymentPt from "./locales/pt/pages/payment.json";
+import paymentEn from "./locales/en/pages/payment.json";
 
 i18n
     .use(initReactI18next)
@@ -31,6 +32,7 @@ i18n
                 product: productPt,
                 category: categoryPt,
                 order: orderPt,
+                payment: paymentPt
             },
             en: {
                 login: loginEn,
@@ -41,13 +43,14 @@ i18n
                 product: productEn,
                 category: categoryEn,
                 order: orderEn,
+                payment: paymentEn
             }
         },
 
         lng: localStorage.getItem("language") || navigator.language.split("-")[0] || "pt",
         fallbackLng: "en",
 
-        ns: ["login", "table", "dashboard", "topbar", "sidebar", "product", "category", "order"],
+        ns: ["login", "table", "dashboard", "topbar", "sidebar", "product", "category", "order", "payment"],
         defaultNS: "login",
 
         interpolation: {

@@ -11,7 +11,7 @@ export function Sidebar()
         { text: t("categories"), path: "/categories" },
         { text: t("orders"), path: "/orders" },
         { text: t("payments"), path: "/payments" },
-        { text: t("users"), path: "/users" },
+        { text: t("Admin"), path: "/admin" },
     ];
 
     return(

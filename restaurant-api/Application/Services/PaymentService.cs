@@ -50,7 +50,7 @@ namespace Template_restaurant_app.Application.Services
                 return Result<ReturnPaymentDto>.Fail("Order not found");
             }
 
-            if(order.Status == OrderStatus.Paid || order.Status == OrderStatus.Finished || order.Status == OrderStatus.Cancelled)
+            if(order.Status == OrderStatus.Paid || order.Status == OrderStatus.Cancelled)
             {
                 return Result<ReturnPaymentDto>.Fail("Order cannot be paid");
             }

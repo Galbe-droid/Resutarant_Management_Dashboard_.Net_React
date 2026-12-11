@@ -6,6 +6,6 @@ namespace Template_restaurant_app.Application.Dtos.Order
 {
     public class UpdateOrderStatusDto
     {       
-        public OrderStatus? Status { get; set; }
+        public OrderStatus? orderStatus { get; set; }
     }
 }

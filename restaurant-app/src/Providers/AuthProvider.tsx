@@ -8,10 +8,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const [accessToken, setAccessToken] = useState<string | null>(
         () => localStorage.getItem("accessToken")
     );
+
+    const [refreshToken, setRefreshToken] = useState<string | null>(
+        () => localStorage.getItem("refreshToken")
+    );
+
+
     const [userInfo, setUserInfo] = useState<User | null>(() => {
         const user = localStorage.getItem("userInfo");
         return user ? JSON.parse(user) : null;
     });
+
+    const isAuthenticated = !!accessToken;
+
+    function hasRole(role: string): boolean {
+        return userInfo?.roles?.includes(role) ?? false;
+    }
 
     async function login(data: LoginRequest)
     {
@@ -23,6 +35,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             const refreshToken = response.data.refreshToken;
 
             setAccessToken(accessToken);
+
+            setRefreshToken(refreshToken)
 
             setUserInfo(userInfo);
 
@@ -51,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async function logout()
     {
         setAccessToken(null);
+        setRefreshToken(null);
         setUserInfo(null);
 
         localStorage.removeItem("accessToken");
@@ -59,7 +74,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     return (
-        <AuthContext.Provider value={{login, logout, accessToken, userInfo}}>
+        <AuthContext.Provider value={{login, logout, accessToken, userInfo, isAuthenticated, refreshToken, hasRole}}>
             {children}
         </AuthContext.Provider>
     )

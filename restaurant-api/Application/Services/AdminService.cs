@@ -31,6 +31,7 @@ namespace Template_restaurant_app.Application.Services
                 .ThenInclude(ur => ur.Role)
                 .Select(u => new ReturnUser
                 {
+                    Id = u.Id,
                     Username = u.Username,
                     Name = u.Name,
                     Email = u.Email,

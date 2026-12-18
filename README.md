@@ -2,7 +2,7 @@ Restaurant Management Dashboard
 
 ///
 ⚠️ Backend concluído.
-🚧 Frontend em desenvolvimento.
+🚧 Frontend concluído.
 ///
 
 Restaurant Management Dashboard é uma aplicação full-stack desenvolvida para gerenciamento de restaurantes, permitindo o controle de mesas, pedidos, produtos, categorias, pagamentos e usuários através de diferentes níveis de acesso.
